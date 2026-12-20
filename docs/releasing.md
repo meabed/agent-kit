@@ -26,6 +26,14 @@ Add an `NPM_TOKEN` repository secret under **Settings → Secrets and variables 
 must have publish access to the public `@meabed/skills` package. The workflow passes it to Bun as
 `NPM_CONFIG_TOKEN` and never prints it.
 
+npm caps write-enabled granular tokens at 90 days, so this secret expires and must be renewed. An
+expired or under-scoped token fails the publish step with `E404 ... does not exist in this
+registry`, after every gate step has passed. npm also plans to stop direct publishing with 2FA-bypass
+tokens around January 2027 and recommends [trusted publishing](https://docs.npmjs.com/trusted-publishers)
+(OIDC from GitHub Actions) instead; moving to it removes the secret. See the
+[November 2025 token changes](https://github.blog/changelog/2025-11-05-npm-security-update-classic-token-creation-disabled-and-granular-token-changes/)
+and the [2027 deprecation notice](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/).
+
 The clean commit immediately before semantic-release was introduced must have the `v0.2.0`
 baseline tag. This preserves the established `0.x` version line without exposing the older,
 removed collection as an installable release.
