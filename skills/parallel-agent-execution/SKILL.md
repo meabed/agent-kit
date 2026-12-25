@@ -17,6 +17,8 @@ least two bounded subtasks can progress independently.
    validation.
 4. Keep sibling repositories and external systems read-only unless they are explicitly in scope.
 5. Prevent two agents from editing the same file. Never revert or overwrite another agent's work.
+   Agents that run the product need their own worktree, ports, and database. Run one full test suite
+   or native build at a time on a machine.
 6. Track status and redirect an agent when new information changes its bounded task.
 7. Review every result and the combined diff in the parent context. Reconcile naming, types,
    contracts, tests, docs, and incomplete handoffs.

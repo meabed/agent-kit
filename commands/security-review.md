@@ -8,10 +8,13 @@ systems.
 
 Prioritize:
 
-- Authentication, authorization, tenant and data boundaries.
+- Authentication, authorization, tenant and data boundaries. For a permission change, state who can
+  now do what.
 - Injection, SSRF, unsafe deserialization, path traversal, and command execution.
-- Credential exposure, secret handling, logging, and CI trust boundaries.
-- Dependency and workflow provenance, including action pinning when required by repository policy.
+- Credential exposure in code, configuration, logs, or commit history; secret handling and CI trust
+  boundaries.
+- Dependency and workflow provenance, including new install scripts, and action pinning when required
+  by repository policy.
 - Cryptographic misuse and insecure randomness.
 - Missing negative tests for security-critical behavior.
 

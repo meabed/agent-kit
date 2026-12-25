@@ -28,6 +28,10 @@ names and durable boundaries over taste or implementation details likely to drif
 contradictions, stale paths, duplicated sections, temporary task notes, and rules already enforced
 mechanically by the formatter or CI.
 
+Keep each rule in one file. When two sources can disagree, state which one wins. When two rules pull
+against each other, name both and write the boundary between them. Define words the owner uses in
+requests, such as "ship" or "done", when an agent could read them in more than one way.
+
 Keep always-loaded instructions compact. If the file grows, move task-specific workflows into
 skills or docs and link them with clear routing guidance.
 
