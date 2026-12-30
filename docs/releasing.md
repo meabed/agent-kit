@@ -22,17 +22,10 @@ required release. Keep commit subjects in the form `type(optional-scope): summar
 
 ## One-Time Setup
 
-Add an `NPM_TOKEN` repository secret under **Settings → Secrets and variables → Actions**. The token
-must have publish access to the public `@meabed/skills` package. The workflow passes it to Bun as
-`NPM_CONFIG_TOKEN` and never prints it.
-
-npm caps write-enabled granular tokens at 90 days, so this secret expires and must be renewed. An
-expired or under-scoped token fails the publish step with `E404 ... does not exist in this
-registry`, after every gate step has passed. npm also plans to stop direct publishing with 2FA-bypass
-tokens around January 2027 and recommends [trusted publishing](https://docs.npmjs.com/trusted-publishers)
-(OIDC from GitHub Actions) instead; moving to it removes the secret. See the
-[November 2025 token changes](https://github.blog/changelog/2025-11-05-npm-security-update-classic-token-creation-disabled-and-granular-token-changes/)
-and the [2027 deprecation notice](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/).
+npm [trusted publishing](https://docs.npmjs.com/trusted-publishers) authenticates the release: on
+npmjs.com the package trusts `release.yml` of `meabed/agent-kit`, and the workflow's
+`id-token: write` permission proves the identity. No npm token is stored. Renaming the workflow file
+or the repository breaks publishing until the entry in the package's npm settings matches again.
 
 The clean commit immediately before semantic-release was introduced must have the `v0.2.0`
 baseline tag. This preserves the established `0.x` version line without exposing the older,
@@ -68,7 +61,7 @@ On every push to `master`, `.github/workflows/release.yml`:
 2. runs the release check and complete validation gate;
 3. calculates the version from conventional commits;
 4. stamps the version into `package.json` and both plugin manifests;
-5. publishes the public package with `bun publish`;
+5. publishes the public package with `npm publish`;
 6. creates the `v<version>` Git tag and GitHub Release.
 
 Commits that do not require a release still run the full gate and then stop without publishing.
