@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Maintain Open Source'
+  short_description: 'Triage, update and release open-source libraries'
+  default_prompt: 'Use $maintain-open-source to triage these repositories and release what is ready.'

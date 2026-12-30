@@ -30,6 +30,7 @@ describe('resources', () => {
     const reportSkillIds = [
       'compress-worklog',
       'docs-and-diagrams',
+      'maintain-open-source',
       'migration-parity-check',
       'parallel-agent-execution',
       'root-cause-investigation',
@@ -37,7 +38,7 @@ describe('resources', () => {
       'writing-tests',
     ];
 
-    expect(resources).toHaveLength(30);
+    expect(resources).toHaveLength(31);
     for (const id of reportSkillIds) expect(resource(resources, 'skill', id)).toBeDefined();
     expect(resource(resources, 'skill', 'pyramid-communication')).toBeDefined();
     expect(resource(resources, 'command', 'verify')).toBeDefined();
