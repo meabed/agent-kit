@@ -1,7 +1,7 @@
 {
   "name": "@meabed/skills",
   "version": "0.2.0",
-  "description": "My reusable skills, commands, prompts, and agent instructions.",
+  "description": "My reusable skills, commands, prompts, and rules for coding agents.",
   "homepage": "https://github.com/meabed/agent-kit",
   "license": "MIT",
   "repository": {
@@ -19,6 +19,7 @@
     "dist",
     "docs",
     "prompts",
+    "rules",
     "skills",
     "README.md"
   ],

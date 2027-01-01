@@ -8,7 +8,8 @@ export const readResources = async (root = packageRoot()): Promise<Resource[]> =
   const groups = await Promise.all([
     readCommands(root),
     readPrompts(root),
-    readAgents(root),
+    readMarkdown(root, 'agents', 'agent'),
+    readMarkdown(root, 'rules', 'rule'),
     readSkills(root),
   ]);
 
@@ -90,8 +91,12 @@ const readPrompts = async (root: string): Promise<Resource[]> => {
   );
 };
 
-const readAgents = async (root: string): Promise<Resource[]> => {
-  const dir = join(root, 'agents');
+const readMarkdown = async (
+  root: string,
+  folder: string,
+  type: 'agent' | 'rule',
+): Promise<Resource[]> => {
+  const dir = join(root, folder);
   const files = await markdownFiles(dir);
   return Promise.all(
     files.map(async (file) => {
@@ -100,7 +105,7 @@ const readAgents = async (root: string): Promise<Resource[]> => {
       const { attrs, body } = splitFrontmatter(content);
       return {
         id,
-        type: 'agent',
+        type,
         title: titleFromBody(body, id),
         description: stringAttr(attrs.description) ?? titleFromBody(body, id),
         path: relative(root, join(dir, file)),

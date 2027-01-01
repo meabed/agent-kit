@@ -4,7 +4,7 @@ There are three ways to install:
 
 - The Claude Code plugin installs all skills and commands, and updates from inside Claude Code.
 - `npx skills` installs skills, for any agent.
-- `npx @meabed/skills` installs skills, commands, prompts, and agent definitions, for the agent you name.
+- `npx @meabed/skills` installs skills, commands, prompts, rules, and agent definitions, for the agent you name.
 
 ## Claude Code Plugin
 
@@ -81,6 +81,7 @@ Install only one kind:
 npx @meabed/skills install claude-code --type command
 npx @meabed/skills install codex --type skill
 npx @meabed/skills install github-copilot --type prompt
+npx @meabed/skills install claude-code --type rule
 npx @meabed/skills install claude-code --type agent
 ```
 
@@ -93,13 +94,13 @@ npx @meabed/skills install all --exclude dependency-updater
 
 Useful options:
 
-| Option            | Meaning                                         |
-| ----------------- | ----------------------------------------------- |
-| `--cwd <path>`    | Install into another project folder             |
-| `--type <kind>`   | Choose `skill`, `command`, `prompt`, or `agent` |
-| `--exclude <ids>` | Leave out one or more comma-separated names     |
-| `--dry-run`       | Print planned changes without writing files     |
-| `--force`         | Replace different files that already exist      |
+| Option            | Meaning                                                 |
+| ----------------- | ------------------------------------------------------- |
+| `--cwd <path>`    | Install into another project folder                     |
+| `--type <kind>`   | Choose `skill`, `command`, `prompt`, `rule`, or `agent` |
+| `--exclude <ids>` | Leave out one or more comma-separated names             |
+| `--dry-run`       | Print planned changes without writing files             |
+| `--force`         | Replace different files that already exist              |
 
 Without `--force`, the installer keeps existing files when their contents differ.
 
@@ -112,7 +113,7 @@ npx @meabed/skills plugin claude-code --out ./plugins
 npx @meabed/skills plugin codex --out ./plugins
 ```
 
-The Claude Code folder contains commands, prompts as commands, skills, and agent definitions. The
+The Claude Code folder contains commands, prompts as commands, skills, rules as skills, and agent definitions. The
 Codex folder turns every item into a skill so Codex can load it.
 
 ## Where Files Go
@@ -123,5 +124,6 @@ Each agent uses different folders. For example:
 - Codex skills go to `.agents/skills/`.
 - GitHub Copilot prompts go to `.github/prompts/`.
 - Gemini CLI commands go to `.gemini/commands/`.
+- Claude Code rules go to `.claude/rules/`, where every session loads them.
 
 See [Installation paths](installation-paths.md) for the complete table.

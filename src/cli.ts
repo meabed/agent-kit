@@ -208,10 +208,10 @@ const printHelp = (): void => {
   console.log(`skills
 
 Usage:
-  skills list [--type skill|command|prompt|agent]
+  skills list [--type skill|command|prompt|rule|agent]
   skills show <id>
   skills show <type> <id>
-  skills install <target> [id...] [--type skill|command|prompt|agent]
+  skills install <target> [id...] [--type skill|command|prompt|rule|agent]
     [--exclude id,id] [--cwd .] [--force] [--dry-run]
   skills plugin <claude-code|codex> [--out ./plugins] [--name meabed-agent-kit]
     [--force] [--dry-run]
@@ -225,6 +225,7 @@ Examples:
   npx @meabed/skills list
   npx @meabed/skills install claude-code verify
   npx @meabed/skills install codex --type skill
+  npx @meabed/skills install claude-code --type rule
   npx @meabed/skills install all --dry-run
   npx @meabed/skills plugin claude-code --out ./plugins
   npx @meabed/skills plugin codex --out ./plugins

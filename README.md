@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@meabed/skills?label=npm)](https://www.npmjs.com/package/@meabed/skills)
 [![skills.sh](https://skills.sh/b/meabed/agent-kit)](https://skills.sh/meabed/agent-kit)
 
-The skills, commands, and prompts I use with coding agents to plan a change, test it, review it, find
+The skills, commands, prompts, and rules I use with coding agents to plan a change, test it, review it, find
 the cause of a bug, and ship. They are plain Markdown files. Read one before you install it.
 
 Each has a page on [mo.ca/ai](https://mo.ca/ai), with the same request run with and without it.
@@ -28,6 +28,13 @@ It asks which agents to install for. Add `--global` to have the skill in every p
 
 ```sh
 npx @meabed/skills install claude-code verify
+```
+
+**My working rules.** Six short files that the agent follows in every task, from code style to
+testing and commits. The files are yours after the install, so edit or delete what does not fit:
+
+```sh
+npx @meabed/skills install claude-code --type rule
 ```
 
 **Everything, for another agent.** See which files it writes first, then run it without `--dry-run`:
@@ -58,6 +65,9 @@ Then read the installed SKILL.md and tell me in two sentences when you will use 
   plugin it is `/meabed-agent-kit:verify`. Codex and Devin have no command files, so there it is
   installed as a skill.
 - A **prompt** is text you start with. Agents with commands run it like one: `/postmortem`.
+- A **rule** is always on in Claude Code, GitHub Copilot, Cline, and Roo Code. The other agents have no
+  folder for rules, so there it is installed as a skill. The Claude Code plugin cannot carry rules;
+  use the command above.
 
 ## Skills
 
@@ -104,6 +114,17 @@ Then read the installed SKILL.md and tell me in two sentences when you will use 
 | [`commit-attribution`](prompts/commit-attribution.prompt.md) | Set commit rules that keep you as the author, record why the change was made, and leave out tool attribution. |
 | [`postmortem`](prompts/postmortem.prompt.md)                 | Write a factual, blameless incident report from the available evidence.                                       |
 | [`review`](prompts/review.prompt.md)                         | Review a diff for bugs, security problems, and changes that could break existing behavior.                    |
+
+## Rules
+
+| Rule                                              | What it does                                                                           |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`change-discipline`](rules/change-discipline.md) | Keep each change as small as the task allows, and finish every part of it.             |
+| [`code-style`](rules/code-style.md)               | Write simple, direct code with clear names and honest types.                           |
+| [`design-patterns`](rules/design-patterns.md)     | Put logic where it belongs, check untrusted data once, and make repeated writes safe.  |
+| [`read-and-align`](rules/read-and-align.md)       | Learn how the repository already works before changing it.                             |
+| [`testing-and-ci`](rules/testing-and-ci.md)       | Run the right check at the right time, and write only tests that can catch a real bug. |
+| [`workflow`](rules/workflow.md)                   | Split work into finished parts, verify each one for real, and report what was seen.    |
 
 ## Update and remove
 

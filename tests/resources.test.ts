@@ -44,7 +44,7 @@ describe('resources', () => {
       'writing-tests',
     ];
 
-    expect(resources).toHaveLength(31);
+    expect(resources).toHaveLength(37);
     for (const id of reportSkillIds) expect(resource(resources, 'skill', id)).toBeDefined();
     expect(resource(resources, 'skill', 'pyramid-communication')).toBeDefined();
     expect(resource(resources, 'command', 'verify')).toBeDefined();
@@ -95,6 +95,7 @@ describe('installation paths', () => {
       resource(resources, 'command', 'audit'),
       resource(resources, 'prompt', 'review'),
       resource(resources, 'skill', 'pyramid-communication'),
+      resource(resources, 'rule', 'code-style'),
       optionalAgent,
     ];
 
@@ -105,6 +106,7 @@ describe('installation paths', () => {
           '.claude/agents/test-agent.md',
           '.claude/commands/audit.md',
           '.claude/commands/review.md',
+          '.claude/rules/code-style.md',
           '.claude/skills/pyramid-communication/SKILL.md',
         ],
       ],
@@ -112,6 +114,7 @@ describe('installation paths', () => {
         'codex',
         [
           '.agents/skills/audit/SKILL.md',
+          '.agents/skills/code-style/SKILL.md',
           '.agents/skills/pyramid-communication/SKILL.md',
           '.agents/skills/review/SKILL.md',
           '.agents/skills/test-agent/SKILL.md',
@@ -124,6 +127,7 @@ describe('installation paths', () => {
           '.github/agents/test-agent.md',
           '.github/prompts/audit.prompt.md',
           '.github/prompts/review.prompt.md',
+          '.github/instructions/code-style.instructions.md',
           '.github/skills/pyramid-communication/SKILL.md',
         ],
       ],
@@ -133,6 +137,7 @@ describe('installation paths', () => {
           '.gemini/agents/test-agent.md',
           '.gemini/commands/audit.toml',
           '.gemini/commands/review.toml',
+          '.gemini/skills/code-style/SKILL.md',
           '.gemini/skills/pyramid-communication/SKILL.md',
         ],
       ],
@@ -142,6 +147,7 @@ describe('installation paths', () => {
           '.opencode/agents/test-agent.md',
           '.opencode/commands/audit.md',
           '.opencode/commands/review.md',
+          '.opencode/skills/code-style/SKILL.md',
           '.opencode/skills/pyramid-communication/SKILL.md',
         ],
       ],
@@ -152,6 +158,7 @@ describe('installation paths', () => {
           '.cline/skills/test-agent/SKILL.md',
           '.clinerules/workflows/audit.md',
           '.clinerules/workflows/review.md',
+          '.clinerules/code-style.md',
         ],
       ],
       [
@@ -159,6 +166,7 @@ describe('installation paths', () => {
         [
           '.roo/commands/audit.md',
           '.roo/commands/review.md',
+          '.roo/rules/code-style.md',
           '.roo/skills/pyramid-communication/SKILL.md',
           '.roo/skills/test-agent/SKILL.md',
         ],
@@ -167,6 +175,7 @@ describe('installation paths', () => {
         'devin',
         [
           '.agents/skills/audit/SKILL.md',
+          '.agents/skills/code-style/SKILL.md',
           '.agents/skills/pyramid-communication/SKILL.md',
           '.agents/skills/review/SKILL.md',
           '.agents/skills/test-agent/SKILL.md',
@@ -178,6 +187,12 @@ describe('installation paths', () => {
       const rendered = renderInstallFiles(target, selected).map((file) => file.path);
       for (const path of paths) expect(rendered).toContain(path);
     }
+  });
+
+  it('makes a GitHub Copilot rule apply to every file', async () => {
+    const rule = resource(await readResources(), 'rule', 'code-style');
+    const [file] = renderInstallFiles('github-copilot', [rule]);
+    expect(file?.content).toMatch(/^---\napplyTo: "\*\*"\n/);
   });
 
   it('does not write the same path twice in an all-agent install', async () => {

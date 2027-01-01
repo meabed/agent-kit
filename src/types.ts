@@ -1,4 +1,4 @@
-export const RESOURCE_TYPES = ['agent', 'command', 'prompt', 'skill'] as const;
+export const RESOURCE_TYPES = ['agent', 'command', 'prompt', 'rule', 'skill'] as const;
 
 export type ResourceType = (typeof RESOURCE_TYPES)[number];
 

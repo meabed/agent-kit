@@ -45,6 +45,14 @@ product-specific `agents/` metadata. The installer copies the complete skill dir
 Place reusable prompt files in `prompts/<name>.prompt.md`. Add a clear `description` at the top and
 write the task directly.
 
+## Rules
+
+Place rules in `rules/<name>.md`. Add a `description` that says what the rule covers and when to use
+it: agents without a rules folder install the file as a skill and read that line first.
+
+Every session loads a rule, so keep it short and general. Each file must make sense alone, because
+people can install one without the others.
+
 ## Agents
 
 Place focused agent definitions in `agents/<name>.md`. The `name` must match the filename. Write a
@@ -60,4 +68,4 @@ clear description of when to use the agent, and keep its job narrow.
 - Is it free of filler, copied instructions, vague advice, and notes about where it came from?
 - Is it safe to publish, with no private paths, contact details, secrets, internal systems, or
   copied private conversations?
-- Does every name remain unique across commands, prompts, skills, and agents?
+- Does every name remain unique across commands, prompts, rules, skills, and agents?

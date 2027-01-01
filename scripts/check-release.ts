@@ -5,7 +5,7 @@ const manifestPaths = [
   '.claude-plugin/plugin.json',
   '.codex-plugin/plugin.json',
 ] as const;
-const publishedResourcePaths = ['agents', 'commands', 'prompts', 'skills'] as const;
+const publishedResourcePaths = ['agents', 'commands', 'prompts', 'rules', 'skills'] as const;
 
 const versions = new Map<string, string>();
 

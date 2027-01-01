@@ -23,7 +23,7 @@ pnpm, or Yarn.
 
 ## Architecture
 
-- `commands/*.md`, `skills/*/SKILL.md`, `prompts/*.prompt.md`, and `agents/*.md` are authored by
+- `commands/*.md`, `skills/*/SKILL.md`, `prompts/*.prompt.md`, `rules/*.md`, and `agents/*.md` are authored by
   hand and are the source of truth.
 - `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` expose native plugin manifests.
   `.claude-plugin/marketplace.json` lets Claude Code install the kit from this repository.
@@ -53,7 +53,8 @@ pnpm, or Yarn.
 - Skills should use `SKILL.md` frontmatter with strong trigger descriptions.
 - Skill directories may include `scripts/`, `references/`, `assets/`, and `agents/openai.yaml`; all
   bundled files must install with the skill.
-- Keep resource IDs unique across commands, prompts, skills, and agents so installation paths do
+- Rules load in every session: keep them short, general, and complete without the other rules.
+- Keep resource IDs unique across commands, prompts, rules, skills, and agents so installation paths do
   not collide.
 - This is a personal collection, but every published file must be safe to share. Do not include
   private paths, contact details, credentials, internal systems, or copied conversation logs.

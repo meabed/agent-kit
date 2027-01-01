@@ -65,6 +65,8 @@ const renderClaude = (resource: Resource): RenderedFile[] => {
       return renderNativeSkill('.claude/skills', resource);
     case 'agent':
       return [{ path: `.claude/agents/${resource.id}.md`, content: resource.content }];
+    case 'rule':
+      return [{ path: `.claude/rules/${resource.id}.md`, content: resource.content }];
     case 'prompt':
       return [{ path: `.claude/commands/${resource.id}.md`, content: commandContent(resource) }];
   }
@@ -85,6 +87,13 @@ const renderGitHubCopilot = (resource: Resource): RenderedFile[] => {
       return renderNativeSkill('.github/skills', resource);
     case 'agent':
       return [{ path: `.github/agents/${resource.id}.md`, content: resource.content }];
+    case 'rule':
+      return [
+        {
+          path: `.github/instructions/${resource.id}.instructions.md`,
+          content: agentMarkdownContent(resource, { applyTo: '**' }),
+        },
+      ];
     case 'command':
     case 'prompt':
       return [
@@ -100,6 +109,8 @@ const renderGemini = (resource: Resource): RenderedFile[] => {
   switch (resource.type) {
     case 'skill':
       return renderNativeSkill('.gemini/skills', resource);
+    case 'rule':
+      return renderPortableSkill('.gemini/skills', resource);
     case 'agent':
       return [
         {
@@ -122,6 +133,8 @@ const renderOpenCode = (resource: Resource): RenderedFile[] => {
   switch (resource.type) {
     case 'skill':
       return renderNativeSkill('.opencode/skills', resource);
+    case 'rule':
+      return renderPortableSkill('.opencode/skills', resource);
     case 'agent':
       return [
         {
@@ -139,6 +152,8 @@ const renderCline = (resource: Resource): RenderedFile[] => {
   switch (resource.type) {
     case 'skill':
       return renderNativeSkill('.cline/skills', resource);
+    case 'rule':
+      return [{ path: `.clinerules/${resource.id}.md`, content: resource.content }];
     case 'agent':
       return renderPortableSkill('.cline/skills', resource);
     case 'command':
@@ -156,6 +171,8 @@ const renderRoo = (resource: Resource): RenderedFile[] => {
   switch (resource.type) {
     case 'skill':
       return renderNativeSkill('.roo/skills', resource);
+    case 'rule':
+      return [{ path: `.roo/rules/${resource.id}.md`, content: resource.content }];
     case 'agent':
       return renderPortableSkill('.roo/skills', resource);
     case 'command':
@@ -321,6 +338,8 @@ const renderClaudePluginResource = (resource: Resource): RenderedFile[] => {
       return [{ path: `commands/${resource.id}.md`, content: commandContent(resource) }];
     case 'skill':
       return renderNativeSkill('skills', resource);
+    case 'rule':
+      return renderPortableSkill('skills', resource);
     case 'agent':
       return [{ path: `agents/${resource.id}.md`, content: resource.content }];
   }
