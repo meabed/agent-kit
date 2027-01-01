@@ -10,8 +10,8 @@ shape, and whether `ANALYZE` was safely run. Treat plans without runtime data as
 
 1. Read the plan as a tree. Identify the node that dominates actual time, loops, rows, or buffers;
    the visually largest cost is not always the bottleneck.
-2. Compare estimated and actual rows at each important node. Flag material drift and explain whether
-   stale statistics, correlation, skew, predicates, or parameterization could cause it.
+2. Compare estimated and actual rows at each important node. When they are far apart, say what could
+   cause it: old statistics, related columns, uneven data, the filter, or the parameter values.
 3. Check access paths, join algorithms, sort or hash spills, repeated loops, heap fetches, filters,
    buffer reads, and parallelism.
 4. Distinguish symptoms from causes. A sequential scan can be correct, and an index can be harmful

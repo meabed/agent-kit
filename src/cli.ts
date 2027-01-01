@@ -48,7 +48,7 @@ const listCommand = async (args: string[]): Promise<void> => {
   const resources = (await readResources()).filter((resource) => !type || resource.type === type);
 
   for (const resource of resources) {
-    console.log(`${resource.type}\t${resource.id}\t${resource.title}`);
+    console.log(`${resource.type}\t${resource.id}\t${resource.description}`);
   }
   console.log(`summary: ${resources.length} resources`);
 };
@@ -223,8 +223,9 @@ Targets:
 
 Examples:
   npx @meabed/skills list
-  npx @meabed/skills install all --cwd . --dry-run
-  npx @meabed/skills install codex --type skill --cwd .
+  npx @meabed/skills install claude-code verify
+  npx @meabed/skills install codex --type skill
+  npx @meabed/skills install all --dry-run
   npx @meabed/skills plugin claude-code --out ./plugins
   npx @meabed/skills plugin codex --out ./plugins
 `);

@@ -25,5 +25,5 @@ description: Test a user-interface change in a real browser and collect screensh
 9. If implementation is in scope, fix confirmed defects and rerun the entire affected flow. Replace
    stale screenshots with final evidence.
 
-Report the flow and environment, observed states, screenshots or equivalent evidence, runtime
-diagnostics, fixes made, and unverified surfaces.
+Report the flow and where you ran it, the states you saw, the screenshots, the errors found in the
+console or logs, the fixes made, and what you did not check.

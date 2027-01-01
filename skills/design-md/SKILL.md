@@ -33,6 +33,6 @@ the deviation and get the required decision rather than silently rewriting the s
 
 ## Verify
 
-Inspect the rendered result at relevant viewport sizes and in every supported theme. Check contrast,
-keyboard focus, overflow, state transitions, density, and visual hierarchy. Update the contract only
-when a durable rule would have prevented a confirmed miss.
+Look at the result in a browser, at phone and desktop width and in every theme. Check contrast, keyboard
+focus, overflow, spacing, and each state. Add a rule to the file only when it would have prevented a
+mistake you found.

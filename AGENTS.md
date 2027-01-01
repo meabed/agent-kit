@@ -5,9 +5,9 @@ in the root resource directories.
 
 ## Stack
 
-Bun is the runtime, package manager, script runner, and test runner. Typecheck with `tsgo`
-(`@typescript/native-preview`). Use `oxlint` and `oxfmt`. Do not add `typescript`, `tsc`,
-`ts-node`, `tsx`, ESLint, Prettier, npm, pnpm, or Yarn.
+Bun is the runtime, package manager, script runner, and test runner. Typecheck with
+TypeScript 7 (`tsc`). Use `oxlint` and `oxfmt`. Do not add `ts-node`, `tsx`, ESLint, Prettier, npm,
+pnpm, or Yarn.
 
 ## Commands
 
@@ -26,6 +26,8 @@ Bun is the runtime, package manager, script runner, and test runner. Typecheck w
 - `commands/*.md`, `skills/*/SKILL.md`, `prompts/*.prompt.md`, and `agents/*.md` are authored by
   hand and are the source of truth.
 - `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` expose native plugin manifests.
+  `.claude-plugin/marketplace.json` lets Claude Code install the kit from this repository.
+- `README.md` lists every resource with its description; a test keeps the list complete.
 - `src/resources.ts` discovers local resources.
 - `src/installers.ts` maps complete resources into target-native workspace paths and plugin bundles.
 - `src/cli.ts` stays a thin command router.

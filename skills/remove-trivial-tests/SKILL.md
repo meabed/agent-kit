@@ -21,10 +21,9 @@ Give every test one verdict:
 Do not use a coverage percentage as the verdict. Do not remove useful negative, permission,
 idempotency, serialization, or integration coverage merely because it is expensive.
 
-When rewriting, prefer the lowest test level that observes the real contract and use repository
-fixtures or realistic boundary doubles. Keep teardown scoped to data created by the test; never wipe
-parallel test data with an unbounded delete.
+When rewriting, use the smallest kind of test that can see the real behavior, with the repository's
+fixtures or a realistic fake. Clean up only the data the test created, so that tests running at the
+same time keep theirs.
 
-Run the narrow suite first and the repository gate required by the changed surface. Close with what
-was removed, what was rewritten, the behavior each remaining test protects, and the risk still
-uncovered.
+Run the changed tests first, then the checks the repository requires. Report what was removed, what was
+rewritten, what each remaining test protects, and the risks that still have no test.

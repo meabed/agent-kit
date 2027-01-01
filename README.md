@@ -1,249 +1,132 @@
 # Agent Kit
 
-[![skills.sh](https://skills.sh/b/meabed/agent-kit)](https://skills.sh/)
 [![npm](https://img.shields.io/npm/v/@meabed/skills?label=npm)](https://www.npmjs.com/package/@meabed/skills)
+[![skills.sh](https://skills.sh/b/meabed/agent-kit)](https://skills.sh/meabed/agent-kit)
 
-My personal collection of reusable skills, commands, prompts, and agent instructions.
+The skills, commands, and prompts I use with coding agents to plan a change, test it, review it, find
+the cause of a bug, and ship. They are plain Markdown files. Read one before you install it.
 
-I keep them in one public repository so I can use the same instructions with Codex, Claude Code,
-GitHub Copilot, Gemini CLI, and other coding agents.
+Each has a page on [mo.ca/ai](https://mo.ca/ai), with the same request run with and without it.
 
-## Choose What to Install
+## Install
 
-| What you want                      | Command                                    |
-| ---------------------------------- | ------------------------------------------ |
-| Skills only, through skills.sh     | `npx skills add meabed/agent-kit`          |
-| Everything in this collection      | `npx @meabed/skills install all --cwd .`   |
-| Everything for one supported agent | `npx @meabed/skills install codex --cwd .` |
-| Preview the full install first     | `npx @meabed/skills install all --dry-run` |
+**Claude Code, all skills and commands.** Type this in Claude Code:
 
-The two commands are different:
-
-- `npx skills` is the official [skills.sh](https://skills.sh/) installer. It installs only the
-  folders under `skills/`.
-- `npx @meabed/skills` is this repository's npm package. It installs skills, commands, prompts, and
-  agent definitions.
-
-## Install Skills with skills.sh
-
-List the available skills:
-
-```sh
-npx skills add meabed/agent-kit --list
+```text
+/plugin install meabed-agent-kit --marketplace meabed/agent-kit
 ```
 
-Choose skills and agents interactively:
+**One skill, for any agent.** Run this in your project:
 
 ```sh
-npx skills add meabed/agent-kit
+npx skills add meabed/agent-kit --skill writing-tests
 ```
 
-Install every skill into every detected agent:
+It asks which agents to install for. Add `--global` to have the skill in every project.
+
+**One command or prompt.** Name your agent, then the command:
 
 ```sh
-npx skills add meabed/agent-kit --all
+npx @meabed/skills install claude-code verify
 ```
 
-Install one skill for Codex and Claude Code:
+**Everything, for another agent.** See which files it writes first, then run it without `--dry-run`:
 
 ```sh
-npx skills add meabed/agent-kit \
-  --skill pyramid-communication \
-  --agent codex \
-  --agent claude-code \
-  --yes
+npx @meabed/skills install codex --dry-run
 ```
 
-Install skills globally so they are available in every project:
+The agents are `claude-code`, `codex`, `github-copilot`, `gemini-cli`, `opencode`, `cline`,
+`roo-code`, and `devin`. The installer never replaces a different file with the same name, unless
+you add `--force`. Restart the agent after an install.
+
+[All install options](docs/install.md) · [Where the files go](docs/installation-paths.md)
+
+### Ask your agent to do it
+
+```text
+Install the writing-tests skill from https://github.com/meabed/agent-kit in this project.
+Run: npx skills add meabed/agent-kit --skill writing-tests --yes
+Then read the installed SKILL.md and tell me in two sentences when you will use it.
+```
+
+## Use
+
+- A **skill** loads by itself when your request matches its description. Ask as usual: "Write tests for
+  `cancelOrder`." To be sure, name it: "Use the writing-tests skill."
+- A **command** starts when you type it: `/verify`, or `/plan add invoice export`. From the Claude Code
+  plugin it is `/meabed-agent-kit:verify`. Codex and Devin have no command files, so there it is
+  installed as a skill.
+- A **prompt** is text you start with. Agents with commands run it like one: `/postmortem`.
+
+## Skills
+
+| Skill                                                                      | What it does                                                                                                  |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [`agents-md`](skills/agents-md/SKILL.md)                                   | Create or clean up AGENTS.md files that tell coding agents how to work in a repository.                       |
+| [`compress-worklog`](skills/compress-worklog/SKILL.md)                     | Turn long work logs or session notes into a short record another agent can continue from.                     |
+| [`daisyui-design-conventions`](skills/daisyui-design-conventions/SKILL.md) | Build or review a user interface in a project that already uses DaisyUI and Tailwind CSS.                     |
+| [`dependency-updater`](skills/dependency-updater/SKILL.md)                 | Update packages safely and run every required check before the change lands.                                  |
+| [`design-md`](skills/design-md/SKILL.md)                                   | Create or update design.md with clear rules for colors, type, spacing, motion, and components.                |
+| [`docs-and-diagrams`](skills/docs-and-diagrams/SKILL.md)                   | Keep documentation and diagrams in step with code changes.                                                    |
+| [`incident-copilot`](skills/incident-copilot/SKILL.md)                     | Track what happened during an incident using logs, alerts, releases, measurements, and actions taken.         |
+| [`maintain-open-source`](skills/maintain-open-source/SKILL.md)             | Triage, update and release open-source libraries end to end.                                                  |
+| [`migration-parity-check`](skills/migration-parity-check/SKILL.md)         | Check that a replacement keeps the behavior that must not change.                                             |
+| [`migration-review`](skills/migration-review/SKILL.md)                     | Review database migrations and data backfills before deployment.                                              |
+| [`parallel-agent-execution`](skills/parallel-agent-execution/SKILL.md)     | Split work between agents only when the user or repository rules ask for it.                                  |
+| [`pg-explain`](skills/pg-explain/SKILL.md)                                 | Read PostgreSQL EXPLAIN or EXPLAIN ANALYZE output and suggest query or index changes supported by the plan.   |
+| [`pyramid-communication`](skills/pyramid-communication/SKILL.md)           | Rewrite a message so the main answer comes first, followed by two to four clear reasons and supporting facts. |
+| [`remove-trivial-tests`](skills/remove-trivial-tests/SKILL.md)             | Find tests that look useful but cannot catch a real bug, then remove or rewrite them.                         |
+| [`root-cause-investigation`](skills/root-cause-investigation/SKILL.md)     | Find why a bug or failure happens before changing code.                                                       |
+| [`spec-scaffold-tests`](skills/spec-scaffold-tests/SKILL.md)               | Turn an agreed behavior description into a small code outline and failing tests before implementation.        |
+| [`ui-visual-verification`](skills/ui-visual-verification/SKILL.md)         | Test a user-interface change in a real browser and collect screenshots, browser errors, and logs.             |
+| [`writing-tests`](skills/writing-tests/SKILL.md)                           | Write or review tests that can catch real bugs.                                                               |
+
+## Commands
+
+| Command                                            | What it does                                                                                              |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| [`align`](commands/align.md)                       | Bring this repository in line with a pattern that recently changed in a sibling repository.               |
+| [`apply-everywhere`](commands/apply-everywhere.md) | Find every matching case and apply the same fix across the repository.                                    |
+| [`audit`](commands/audit.md)                       | Inspect a repository without changing it and report clear findings with file locations.                   |
+| [`commit-push-pr`](commands/commit-push-pr.md)     | Commit the completed work, push it, and open a pull request only when requested.                          |
+| [`holistic-pass`](commands/holistic-pass.md)       | Review the whole change one last time and fix any remaining related issues.                               |
+| [`plan`](commands/plan.md)                         | Inspect the repository and plan a complex or unclear change before editing files.                         |
+| [`report`](commands/report.md)                     | Summarize what changed, what was checked, key decisions, and any remaining blockers.                      |
+| [`security-review`](commands/security-review.md)   | Check dependencies, sign-in rules, secrets, and automated build or release changes for security problems. |
+| [`verify`](commands/verify.md)                     | Run every required check, fix related failures, and prove the change works.                               |
+
+## Prompts
+
+| Prompt                                                       | What it does                                                                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| [`commit`](prompts/commit.prompt.md)                         | Write a conventional commit message and pull request description from the actual work.                        |
+| [`commit-attribution`](prompts/commit-attribution.prompt.md) | Set commit rules that keep you as the author, record why the change was made, and leave out tool attribution. |
+| [`postmortem`](prompts/postmortem.prompt.md)                 | Write a factual, blameless incident report from the available evidence.                                       |
+| [`review`](prompts/review.prompt.md)                         | Review a diff for bugs, security problems, and changes that could break existing behavior.                    |
+
+## Update and remove
 
 ```sh
-npx skills add meabed/agent-kit \
-  --skill '*' \
-  --agent '*' \
-  --global \
-  --yes
+npx skills update                 # skills installed with npx skills
+npx skills remove writing-tests
 ```
 
-Use one skill without installing it:
+In Claude Code, `/plugin` updates or removes the plugin. For files from `npx @meabed/skills`, run the
+install again with `--force`, or delete them.
 
-```sh
-npx skills use meabed/agent-kit@pyramid-communication --agent codex
-```
-
-Check, update, or remove installed skills:
-
-```sh
-npx skills list
-npx skills update
-npx skills remove pyramid-communication
-```
-
-Restart or reload the agent after installing a skill.
-
-## Install the Full Collection from npm
-
-The npm package contains:
-
-- `skills/*/SKILL.md`
-- `commands/*.md`
-- `prompts/*.prompt.md`
-- `agents/*.md` when agent definitions exist
-- Claude Code and Codex plugin files
-
-There are no standalone agent definitions yet. When files are added under `agents/`, the npm
-package and installer will include them automatically.
-
-List everything in the published package:
-
-```sh
-npx @meabed/skills list
-```
-
-Preview every file before writing it:
-
-```sh
-npx @meabed/skills install all --cwd . --dry-run
-```
-
-Install everything for all supported agents:
-
-```sh
-npx @meabed/skills install all --cwd .
-```
-
-Install everything for one agent:
-
-```sh
-npx @meabed/skills install claude-code --cwd .
-npx @meabed/skills install codex --cwd .
-```
-
-Install only one kind of instruction:
-
-```sh
-npx @meabed/skills install claude-code --type command --cwd .
-npx @meabed/skills install github-copilot --type prompt --cwd .
-npx @meabed/skills install codex --type skill --cwd .
-npx @meabed/skills install claude-code --type agent --cwd .
-```
-
-Install one named item or leave one out:
-
-```sh
-npx @meabed/skills install codex pyramid-communication --cwd .
-npx @meabed/skills install all --exclude dependency-updater --cwd .
-```
-
-Show one item before installing it:
-
-```sh
-npx @meabed/skills show skill pyramid-communication
-npx @meabed/skills show command audit
-```
-
-The installer skips an existing file when its contents differ. Review the path, then add `--force`
-only when you want to replace it.
-
-## Build Plugin Folders
-
-Create a complete plugin folder for Claude Code or Codex:
-
-```sh
-npx @meabed/skills plugin claude-code --out ./plugins
-npx @meabed/skills plugin codex --out ./plugins
-```
-
-The Claude Code plugin keeps commands as commands. The Codex plugin turns commands, prompts, and
-agent definitions into skills so Codex can load them.
-
-## Supported Agents
-
-The full installer supports:
-
-- Claude Code
-- Codex
-- GitHub Copilot
-- Gemini CLI
-- OpenCode
-- Cline
-- Roo Code
-- Devin
-
-Use `all` to install for every supported agent.
-
-## How the Files Are Used
-
-| Source file                | What it provides                           |
-| -------------------------- | ------------------------------------------ |
-| `skills/<name>/SKILL.md`   | Instructions an agent can load when needed |
-| `commands/<name>.md`       | A task you start manually                  |
-| `prompts/<name>.prompt.md` | A reusable prompt                          |
-| `agents/<name>.md`         | Instructions for a focused helper agent    |
-
-Each coding agent stores these files in different folders. The npm installer writes each item where
-the selected agent expects it. When an agent supports only skills, the installer turns the command,
-prompt, or agent definition into a `SKILL.md` file.
-
-See the [installation path table](docs/installation-paths.md) for every destination.
-
-## Run from a Local Clone
-
-Use the source version before a change is published:
+## Change something
 
 ```sh
 git clone https://github.com/meabed/agent-kit.git
 cd agent-kit
 bun install
-bun src/cli.ts list
-bun src/cli.ts install all --cwd /path/to/project --dry-run
+bun src/cli.ts install claude-code --cwd /path/to/project --dry-run
 ```
 
-## Keep Published Files Safe
+[How to write instructions](docs/authoring.md) and [how a release works](docs/releasing.md). The rules for
+this repository are in [AGENTS.md](AGENTS.md).
 
-This is a personal collection, but the repository and npm package are public. Do not add passwords,
-tokens, private paths, personal contact details, internal service addresses, or copied private
-conversations.
+## License
 
-## Develop
-
-```sh
-bun install
-bun run release:check
-bun run validate
-bun test
-bun run typecheck
-bun run lint
-bun run fmt:check
-bun run build
-```
-
-## Release
-
-Every push to `master` runs the full check and then uses the commit message to decide whether to
-publish:
-
-- `fix:` publishes a patch.
-- `feat:` publishes a minor version.
-- `!` or `BREAKING CHANGE:` publishes a major version.
-- `docs:`, `test:`, `ci:`, and plain `chore:` do not publish.
-
-The workflow sets the version, publishes `@meabed/skills`, creates the Git tag, and creates the
-GitHub Release. Do not edit versions or create releases by hand.
-
-See [Release](docs/releasing.md) for setup and recovery details.
-
-## More Documentation
-
-- [Install](docs/install.md)
-- [Write instructions](docs/authoring.md)
-- [Installation paths](docs/installation-paths.md)
-- [Release](docs/releasing.md)
-
-### `npx skills` runs this package instead of the skills.sh installer
-
-This repository also publishes a command named `skills`. From inside this source checkout, force
-the official package:
-
-```sh
-npx --package=skills skills add meabed/agent-kit --list
-```
+[MIT](LICENSE)

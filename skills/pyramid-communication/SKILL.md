@@ -15,11 +15,10 @@ answer, state the decision needed or the confirmed finding instead of manufactur
 
 Support the answer with two to four points at the same logical level:
 
-- Make them mutually exclusive: no point repeats or contains another.
-- Make them collectively exhaustive for the decision: cover every material reason, or state the
-  deliberate boundary.
-- Use either an inductive grouping of comparable evidence or a deductive chain. Do not mix the two
-  within one layer.
+- No point repeats or contains another.
+- Together they cover every reason that matters for the decision. If you leave one out, say so.
+- Use either a group of similar reasons, or a chain where each step follows from the last. Do not mix
+  the two.
 - Place facts, examples, numbers, and quotes directly under the point they prove.
 
 Delete content that is neither the answer, a reason, evidence, nor the necessary next action.

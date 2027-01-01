@@ -3,17 +3,16 @@ description: Inspect the repository and plan a complex or unclear change before 
 argument-hint: <goal or change>
 ---
 
-Produce an evidence-backed implementation plan without editing files.
+Write a plan based on what is in the repository. Do not edit files.
 
 1. Read the applicable repository instructions and inspect the live implementation.
-2. Define the goal, in-scope surfaces, explicit exclusions, and acceptance evidence.
-3. Trace affected callers, contracts, generated boundaries, tests, docs, and deployment concerns.
-4. Sequence the smallest coherent implementation steps with files or modules, dependencies, and
-   verification after each risky step. Prefer steps that can ship alone, and say which can run in
-   parallel.
+2. Write down the goal, what will change, what will not, and what will prove that it works.
+3. Find everything the change touches: callers, APIs, generated files, tests, docs, and deployment.
+4. List the smallest steps that make sense, with the files each one changes, what it waits for, and the
+   check after each risky one. Prefer steps that can ship alone, and say which can run in parallel.
 5. Separate facts, assumptions, decisions, and unresolved questions.
 6. Ask only for decisions that cannot be discovered safely and would materially change the result.
    Ask them all together.
-7. End with the full validation gate and the intended handoff.
+7. End with every check to run before the work counts as done.
 
 Wait for confirmation when the user requested plan-first execution. Otherwise return the plan only.

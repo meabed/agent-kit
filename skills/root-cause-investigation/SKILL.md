@@ -13,13 +13,14 @@ description: Find why a bug or failure happens before changing code. Use when va
    `path:line` evidence and inspect recent history when it can explain intent.
 4. Read sibling or reference repositories only when they are relevant; do not modify them unless the
    request explicitly includes them.
-5. Form competing hypotheses and run the cheapest discriminating check for each. Avoid changing
-   timeouts, adding retries, swallowing errors, or broadening guards merely to make the symptom quiet.
+5. Write down the possible causes, and run the quickest check that can rule each one out. Do not
+   change a timeout, add a retry, swallow an error, or loosen a check to make the symptom go away.
 6. Search the in-scope repository for the same failure pattern after confirming the mechanism.
-7. State the root cause as a falsifiable chain: condition, mechanism, observed effect, and evidence.
-8. If the user requested a fix, implement the smallest systemic correction and add a regression test
-   that fails before it. Otherwise stop after diagnosis.
+7. State the root cause as a chain that someone else can test: under this condition, this code does
+   this, which causes what was seen, and here is the evidence.
+8. If the user asked for a fix, make the smallest change that removes the cause, with a test that fails
+   without it. Otherwise stop after the diagnosis.
 9. Reproduce the original path after the fix and run the required repository gate.
 
-Return the root cause first, then evidence, ruled-out hypotheses, affected instances, and remaining
-uncertainty.
+Give the root cause first, then the evidence, the causes you ruled out, the other places it affects,
+and what is still uncertain.

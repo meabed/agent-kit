@@ -1,10 +1,18 @@
 # Install
 
-There are two installers:
+There are three ways to install:
 
-- `npx skills` installs only Agent Skills from `skills/`.
-- `npx @meabed/skills` installs the full personal collection: skills, commands, prompts, and agent
-  definitions.
+- The Claude Code plugin installs all skills and commands, and updates from inside Claude Code.
+- `npx skills` installs skills, for any agent.
+- `npx @meabed/skills` installs skills, commands, prompts, and agent definitions, for the agent you name.
+
+## Claude Code Plugin
+
+```text
+/plugin install meabed-agent-kit --marketplace meabed/agent-kit
+```
+
+Commands from the plugin start with its name: `/meabed-agent-kit:verify`.
 
 ## Skills Only
 
@@ -52,8 +60,8 @@ Run the npm package without adding it to the project:
 
 ```sh
 npx @meabed/skills list
-npx @meabed/skills install all --cwd . --dry-run
-npx @meabed/skills install all --cwd .
+npx @meabed/skills install all --dry-run
+npx @meabed/skills install all
 ```
 
 There are no standalone agent definitions yet. Files added under `agents/` will be included in the
@@ -62,32 +70,32 @@ npm package automatically.
 Install for one agent:
 
 ```sh
-npx @meabed/skills install claude-code --cwd .
-npx @meabed/skills install codex --cwd .
-npx @meabed/skills install github-copilot --cwd .
+npx @meabed/skills install claude-code
+npx @meabed/skills install codex
+npx @meabed/skills install github-copilot
 ```
 
 Install only one kind:
 
 ```sh
-npx @meabed/skills install claude-code --type command --cwd .
-npx @meabed/skills install codex --type skill --cwd .
-npx @meabed/skills install github-copilot --type prompt --cwd .
-npx @meabed/skills install claude-code --type agent --cwd .
+npx @meabed/skills install claude-code --type command
+npx @meabed/skills install codex --type skill
+npx @meabed/skills install github-copilot --type prompt
+npx @meabed/skills install claude-code --type agent
 ```
 
 Install one named item, or leave one out:
 
 ```sh
-npx @meabed/skills install codex pyramid-communication --cwd .
-npx @meabed/skills install all --exclude dependency-updater --cwd .
+npx @meabed/skills install codex pyramid-communication
+npx @meabed/skills install all --exclude dependency-updater
 ```
 
 Useful options:
 
 | Option            | Meaning                                         |
 | ----------------- | ----------------------------------------------- |
-| `--cwd <path>`    | Choose the project that receives the files      |
+| `--cwd <path>`    | Install into another project folder             |
 | `--type <kind>`   | Choose `skill`, `command`, `prompt`, or `agent` |
 | `--exclude <ids>` | Leave out one or more comma-separated names     |
 | `--dry-run`       | Print planned changes without writing files     |

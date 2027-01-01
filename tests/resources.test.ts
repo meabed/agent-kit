@@ -25,6 +25,12 @@ const optionalAgent = {
 } satisfies Resource;
 
 describe('resources', () => {
+  it('lists every resource in the README', async () => {
+    const readme = await readFile(join(import.meta.dirname, '../README.md'), 'utf8');
+    const unlisted = (await readResources()).filter(({ path }) => !readme.includes(`](${path})`));
+    expect(unlisted.map(({ path }) => path)).toEqual([]);
+  });
+
   it('preserves source-defined resource names', async () => {
     const resources = await readResources();
     const reportSkillIds = [

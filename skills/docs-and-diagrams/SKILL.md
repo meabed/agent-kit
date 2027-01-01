@@ -7,14 +7,14 @@ description: Keep documentation and diagrams in step with code changes. Use when
 
 1. Identify the audience and the behavior that changed. Inspect the implementation and existing docs
    before writing.
-2. Update every in-scope source of truth affected by the change: README, docs map, API or schema
-   documentation, configuration reference, runbook, inline comment, and architecture decision.
+2. Update every document the change makes wrong: README, docs index, API or schema docs, settings
+   reference, runbook, code comment, or design decision.
 3. Keep repository instructions about how to work; keep product and architecture explanations in
    docs. Link rather than duplicate.
-4. Add a diagram only when relationships, ownership, branching, or sequence are materially clearer
-   visually. Use the smallest useful diagram and label failure or retry paths when relevant.
-5. Make commands executable and examples consistent with the current repository. Do not include
-   private paths, secret values, internal endpoints, fabricated outputs, or stale package names.
+4. Add a diagram only when a picture explains an order, a choice, or who owns what better than a
+   sentence. Keep it small, and show what happens on failure when that matters.
+5. Run each command and example before you publish it. Do not include private paths, secrets, internal
+   addresses, made-up output, or old package names.
 6. Remove obsolete text instead of appending a contradictory correction. Preserve historical
    records only when the repository treats them as history.
 7. Validate links, anchors, code fences, Mermaid syntax, generated docs inputs, and documented

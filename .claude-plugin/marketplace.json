@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "meabed",
+  "description": "Skills and commands for coding agents.",
+  "owner": {
+    "name": "Mohamed Meabed",
+    "url": "https://github.com/meabed"
+  },
+  "plugins": [
+    {
+      "name": "meabed-agent-kit",
+      "source": "./",
+      "description": "Skills and commands to plan, test, review, debug, and ship changes."
+    }
+  ]
+}

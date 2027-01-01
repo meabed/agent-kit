@@ -5,11 +5,11 @@ description: Check that a replacement keeps the behavior that must not change. U
 
 # Check migration parity
 
-## Define the parity target
+## Decide what must stay the same
 
-Name the exact reference: commit, branch, release, fixture set, deployed behavior, or read-only sibling
-repository. Capture observable contracts, edge cases, errors, side effects, ordering, and generated
-artifacts before changing code.
+Name exactly what you compare with: a commit, branch, release, set of fixtures, deployed service, or a
+sibling repository that you only read. Before changing code, record what callers can see: results, edge
+cases, errors, side effects, order, and generated files.
 
 Treat sibling repositories as read-only unless the user explicitly includes them as write targets.
 Do not infer that every internal detail must match. Separate:
@@ -20,12 +20,12 @@ Do not infer that every internal detail must match. Separate:
 
 ## Build evidence
 
-Choose evidence at the boundary users or downstream systems observe: golden files, contract tests,
-API responses, database effects, CLI output, screenshots, or generated artifacts. Add a failing
-comparison before replacing risky logic when practical.
+Compare what users and other systems see: saved output files, API responses, database changes, command
+output, screenshots, or generated files. For risky logic, write the comparison before the
+replacement.
 
-Implement the new path directly against the current contract. Do not add an alias or wrapper merely
-to hide incomplete consumer migration. Remove the old path when the agreed cutover is complete.
+Write the new code for the current behavior directly. Do not add an alias or wrapper to hide callers
+that have not moved yet. Remove the old code once the agreed switch is complete.
 
 ## Verify
 
@@ -33,5 +33,5 @@ Run both implementations or compare the reference and replacement against identi
 Explain every difference as intended, irrelevant, or a defect. Run focused parity tests, the full
 repository gate, and a live check when the migrated behavior has a running interface.
 
-Return the parity matrix, intentional differences, removed legacy path, exact evidence, and
-unverified risk.
+Return a table of what was compared and its result, the intended differences, the old code removed, the
+evidence, and what was not checked.

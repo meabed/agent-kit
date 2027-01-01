@@ -23,10 +23,9 @@ toolchain or copy rules from another project without confirming they apply.
 
 ## Write enforceable rules
 
-State what the agent must do, what it must not edit, and how it proves the work. Prefer exact command
-names and durable boundaries over taste or implementation details likely to drift. Remove
-contradictions, stale paths, duplicated sections, temporary task notes, and rules already enforced
-mechanically by the formatter or CI.
+State what the agent must do, what it must not edit, and how it proves the work. Give exact commands.
+Leave out taste, and details that will soon be wrong. Remove contradictions, old paths, repeated
+sections, notes about one task, and rules that the formatter or CI already enforces.
 
 Keep each rule in one file. When two sources can disagree, state which one wins. When two rules pull
 against each other, name both and write the boundary between them. Define words the owner uses in

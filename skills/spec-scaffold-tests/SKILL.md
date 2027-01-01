@@ -9,14 +9,15 @@ description: Turn an agreed behavior description into a small code outline and f
    behavior, explicit non-goals, open decisions, and acceptance evidence.
 2. Stop for a material product decision the specification does not answer. Do not invent behavior
    merely to make a test writable.
-3. Create only the smallest scaffold needed to expose the intended public boundary. Follow existing
-   module, naming, schema, and test conventions.
-4. Write tests that fail for the specified behavior before implementation. Cover the primary
-   invariant, relevant negative cases, retry or concurrency behavior, and boundary errors.
-5. Avoid filler tests that restate types, imports, constants, or mock wiring. Prefer observable
-   contracts over internal call counts.
-6. Prove the tests fail for the expected reason, not because the scaffold is malformed.
-7. Implement logic only when the request includes implementation. Otherwise hand off the red suite
-   with the exact command and the behavior each test encodes.
-8. After implementation, run the focused tests and full required gate and confirm the original red
-   failure is now green.
+3. Write only the empty functions, types, or routes that the tests need to call. Follow the module,
+   naming, schema, and test conventions that exist.
+4. Write the tests before the code. Cover the main rule, the cases that must be refused, repeated or
+   simultaneous requests, and values at the limits.
+5. Do not test types, imports, constants, or how mocks are connected. Test what a caller can see, not
+   how often an internal function runs.
+6. Run them and read each failure. It must come from the missing behavior, not from a mistake in the
+   outline.
+7. Write the real code only when the request includes it. Otherwise hand over the failing tests with
+   the command that runs them and the behavior each one describes.
+8. After the code is written, run the same tests and every required check, and confirm that the earlier
+   failures now pass.
